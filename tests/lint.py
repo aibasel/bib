@@ -62,6 +62,18 @@ def main():
         if (is_thesis or re.search(fr"-({markers})", entry.key, re.IGNORECASE)) and not re.fullmatch(fr"[a-z]+(?:-[a-z]+)*-({markers})\d{{4}}", entry.key):
             print_error("thesis bibkey must have the form surname-{bsc,msc,phd}YEAR", entry.key)
 
+        # Proceedings repeat their title in the booktitle field (which citing
+        # entries inherit), so the two must not diverge.
+        if entry.typ == "proceedings" and "title" in entry and "booktitle" in entry:
+            if " ".join(entry["title"].split()) != " ".join(entry["booktitle"].split()):
+                print_error("title and booktitle of proceedings differ", entry["booktitle"])
+
+        # Years mentioned in the venue name must match the year field.
+        for field in ["title", "booktitle"] if entry.typ == "proceedings" else ["booktitle"]:
+            for year in re.findall(r"(?<!\d)(?:19|20)\d{2}(?!\d)", entry.get(field, "")):
+                if year != entry.get("year"):
+                    print_error(f"year {year} in {field} does not match year field", entry.get("year"))
+
         if "doi" in entry and not re.fullmatch(r"10\.\d+(?:\.\d+)*/\S+", entry["doi"]):
             print_error(r"use a plain DOI (10.<prefix>/<suffix>) without a URL, doi: prefix, or \url{...}", entry["doi"])
 
