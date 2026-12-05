@@ -1,0 +1,39 @@
+[doe-et-al-jair2020] use all surnames in bibkey (instead of -et-al-) for papers with 1-2 authors: Jane Doe and John Roe
+[doe-roe-jair2020] use -et-al- in bibkey if there are three or more authors: Jane Doe and John Roe and Max Moe
+[doe-conf2021] crossref does not match bibkey: conf2020
+[doe-conf2021] year in bibkey does not match year field: 2020
+[doe-thesis2020] thesis bibkey must have the form surname-{bsc,msc,phd}YEAR: doe-thesis2020
+[doe-jair2019] use a plain DOI (10.<prefix>/<suffix>) without a URL, doi: prefix, or \url{...}: doi:10.1000/xyz
+[doe-jair2019] year in bibkey does not match year field: 2020
+[doe-jair2019] replace hyphen in pages field with double hyphen: 1-10
+[doe-misc2020] add a nonempty howpublished field: 
+[doe-misc2020] remove url field and use howpublished instead: https://example.org
+[doe-jair] bibkey must contain -<venue><year>: doe-jair
+[doe-jair] remove commas from author field: Doe, Jane
+[doe-jair] add four-digit year to bibkey: doe-jair
+[doe-jair] escape (partially) uppercase word in title field with curly braces: No Year in Bibkey and Unbraced PDDL
+[doe-jair2021] unknown field (BibTeX ignores it): issue
+[doe-et-al-jair2021] wrap accent at the start of a name in braces (e.g., {\'A}lvaro) in author field: Jane Doe and \'{A}lvaro Torralba and Fern and a Vi{\'e}gas and JAndreas Dengel
+[doe-et-al-jair2021] add first name, brace corporate author, or add mononym to MONONYMS in author field: \'{A}lvaro Torralba
+[doe-et-al-jair2021] add first name, brace corporate author, or add mononym to MONONYMS in author field: Fern
+[doe-et-al-jair2021] add first name, brace corporate author, or add mononym to MONONYMS in author field: a Vi{\'e}gas
+[doe-et-al-jair2021] fix capitalization of name in author field: JAndreas Dengel
+[roe-jair2021] bibkey must start with the surname of the first author: Jane Doe
+[doe-moe-jair2021] bibkey must start with the surnames of both authors: Jane Doe and John Roe
+[doe-roe-2021] bibkey must contain -<venue><year>: doe-roe-2021
+[doe-jair2022] bibkey of book must end with -<year>: doe-jair2022
+[doe-corr2021] use arxiv instead of corr in bibkey: doe-corr2021
+[doe-corr2021] use @Misc for arXiv preprints: article
+[doe-corr2021] use howpublished = "arXiv:<id> [<primary category>]" without version suffix: None
+[doe-arxiv2021] use howpublished = "arXiv:<id> [<primary category>]" without version suffix: arXiv:2101.00001v2 [cs.AI]
+[doe-misc2021] use arxiv in bibkey of arXiv preprint: arXiv:2101.00002 [cs.AI]
+[roe-arxiv2022] remove arXiv entry, the archival version exists: roe-jair2022
+[doe-jair2023] use journal = jair instead of quoted journal name: jair
+[roe-jair2023] use journal = jair instead of quoted journal name: Journal of Artificial Intelligence Research
+[doe-conf2020] remove booktitle field, which the crossref provides: Proceedings of the Conference 2020
+[doe-conf2020] remove year field, which the crossref provides: 2020
+[roe-conf2020] use crossref for existing proceedings: conf2020
+[moe-jair2024a] duplicate entry: moe-jair2024
+[conf2021] title and booktitle of proceedings differ: Proceedings of the Conference (2021)
+[conf2021] year 2021 in title does not match year field: 2022
+[conf2021] year 2021 in booktitle does not match year field: 2022

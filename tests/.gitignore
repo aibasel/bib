@@ -2,3 +2,4 @@
 # They are removed automatically when the tests pass.
 *-sorted.bib
 *-fixed.bib
+fixtures/*.actual

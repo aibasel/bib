@@ -40,6 +40,15 @@ function check_format() {
     check_diff_and_remove ../${name}.bib ${name}-fixed.bib
 }
 
+function check_lint_fixture() {
+    # lint.py must report exactly the expected errors for the test input.
+    if ./lint.py fixtures/lint-errors.bib > fixtures/lint-errors.actual; then
+        echo "lint.py found no errors in fixtures/lint-errors.bib"
+        exit 1
+    fi
+    check_diff_and_remove fixtures/lint-errors.expected fixtures/lint-errors.actual
+}
+
 # Change into the directory of this script.
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
@@ -59,6 +68,13 @@ check_sorted crossref-short
 check_format literatur
 check_format crossref
 check_format crossref-short
+
+# Check that the long and short forms define the same macros and proceedings.
+./compare.py ../abbrv.bib ../abbrv-short.bib
+./compare.py ../crossref.bib ../crossref-short.bib
+
+# Check that lint.py detects the errors it is supposed to detect.
+check_lint_fixture
 
 # Run some basic checks on the bibliography files.
 ./lint.py ../abbrv.bib ../literatur.bib ../crossref.bib

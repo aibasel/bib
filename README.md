@@ -11,6 +11,14 @@ followed by the year for other publications. For workshops, append `ws`
 after the conference year, usually followed by a workshop abbreviation.
 Use `arxiv`, not `corr`, for arXiv papers.
 
+Add arXiv papers as `@Misc` entries with
+`howpublished = "arXiv:<id> [<primary category>]"` (without version suffix).
+Replace them by their archival version once it exists.
+
+Write corporate authors in braces (e.g., `{Kimi Team}`) and wrap an accented
+letter at the start of a name in braces (e.g., `{\'A}lvaro`, not `\'{A}lvaro`),
+since BibTeX otherwise misparses the name.
+
 | Entry | Example key |
 | --- | --- |
 | Conference paper | `pommerening-et-al-icaps2014` |

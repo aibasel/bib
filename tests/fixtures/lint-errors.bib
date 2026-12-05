@@ -1,0 +1,236 @@
+% Test input for lint.py. run-tests.sh checks that lint.py reports exactly the
+% errors listed in lint-errors.expected. When adding a check to lint.py, add an
+% entry that triggers it and regenerate the expected output with
+%
+%     ./lint.py fixtures/lint-errors.bib > fixtures/lint-errors.expected
+%
+% and review the diff.
+
+@String{jair = "Journal of Artificial Intelligence Research"}
+
+%%%%% Entries without errors (guard against false positives).
+
+@Article{mueller-roeger-jair2025,
+  author =       "Jana M{\"u}ller and Gabriele R{\"o}ger",
+  title =        "Transliterated Umlauts",
+  journal =      jair,
+  year =         "2025"
+}
+
+@Article{segovia-et-al-jair2025,
+  author =       "Javier Segovia-Aguas and {\'A}lvaro Torralba and
+                  {\v{S}}t{\v{e}}p{\'a}n Rou{\v{c}}ka and Mausam and
+                  Giuseppe {De Giacomo} and {AMiT} Kumar",
+  title =        "Compound Surname, Braced Accents, Mononym and Braced Capitals",
+  journal =      jair,
+  year =         "2025"
+}
+
+@Misc{ispa-misc2025,
+  author =       "{International Skat Players Association}",
+  title =        "Corporate Author",
+  howpublished = "\url{https://example.org}",
+  year =         "2025"
+}
+
+@Misc{roe-arxiv2025,
+  author =       "John Roe",
+  title =        "Valid Preprint",
+  howpublished = "arXiv:2501.00001 [cs.AI]",
+  year =         "2025"
+}
+
+@InProceedings{doe-roe-conf2020,
+  author =       "Jane Doe and John Roe",
+  title =        "Valid Crossref",
+  crossref =     "conf2020",
+  pages =        "1--10"
+}
+
+%%%%% Entries with errors.
+
+@Article{doe-et-al-jair2020,
+  author =       "Jane Doe and John Roe",
+  title =        "Two Authors with Et Al",
+  journal =      jair,
+  year =         "2020"
+}
+
+@Article{doe-roe-jair2020,
+  author =       "Jane Doe and John Roe and Max Moe",
+  title =        "Three Authors without Et Al",
+  journal =      jair,
+  year =         "2020"
+}
+
+@InProceedings{doe-conf2021,
+  author =       "Jane Doe",
+  title =        "Wrong Crossref",
+  crossref =     "conf2020"
+}
+
+@PhdThesis{doe-thesis2020,
+  author =       "Jane Doe",
+  title =        "Thesis with Wrong Bibkey",
+  school =       "University of Basel",
+  year =         "2020"
+}
+
+@Article{doe-jair2019,
+  author =       "Jane Doe",
+  title =        "Wrong Year, Hyphen in Pages and Prefixed Identifier",
+  journal =      jair,
+  pages =        "1-10",
+  doi =          "doi:10.1000/xyz",
+  year =         "2020"
+}
+
+@Misc{doe-misc2020,
+  author =       "Jane Doe",
+  title =        "Misc with Link",
+  url =          "https://example.org",
+  year =         "2020"
+}
+
+@Article{doe-jair,
+  author =       "Doe, Jane",
+  title =        "No Year in Bibkey and Unbraced PDDL",
+  journal =      jair,
+  year =         "2020"
+}
+
+@Article{doe-jair2021,
+  author =       "Jane Doe",
+  title =        "Unknown Field",
+  journal =      jair,
+  issue =        "2",
+  year =         "2021"
+}
+
+@Article{doe-et-al-jair2021,
+  author =       "Jane Doe and \'{A}lvaro Torralba and Fern and a
+                  Vi{\'e}gas and JAndreas Dengel",
+  title =        "Broken Names",
+  journal =      jair,
+  year =         "2021"
+}
+
+@Article{roe-jair2021,
+  author =       "Jane Doe",
+  title =        "Wrong First Surname",
+  journal =      jair,
+  year =         "2021"
+}
+
+@Article{doe-moe-jair2021,
+  author =       "Jane Doe and John Roe",
+  title =        "Wrong Second Surname",
+  journal =      jair,
+  year =         "2021"
+}
+
+@Article{doe-roe-2021,
+  author =       "Jane Doe and John Roe",
+  title =        "Article without Venue in Bibkey",
+  journal =      jair,
+  year =         "2021"
+}
+
+@Book{doe-jair2022,
+  author =       "Jane Doe",
+  title =        "Book with Venue in Bibkey",
+  publisher =    "Publisher",
+  year =         "2022"
+}
+
+@Article{doe-corr2021,
+  author =       "Jane Doe",
+  title =        "Legacy Preprint Bibkey",
+  journal =      "CoRR",
+  year =         "2021"
+}
+
+@Misc{doe-arxiv2021,
+  author =       "Jane Doe",
+  title =        "Preprint Identifier with Version",
+  howpublished = "arXiv:2101.00001v2 [cs.AI]",
+  year =         "2021"
+}
+
+@Misc{doe-misc2021,
+  author =       "Jane Doe",
+  title =        "Preprint with Wrong Bibkey",
+  howpublished = "arXiv:2101.00002 [cs.AI]",
+  year =         "2021"
+}
+
+@Article{roe-jair2022,
+  author =       "John Roe",
+  title =        "Published Version",
+  journal =      jair,
+  year =         "2022"
+}
+
+@Misc{roe-arxiv2022,
+  author =       "John Roe",
+  title =        "Published Version",
+  howpublished = "arXiv:2201.00001 [cs.AI]",
+  year =         "2022"
+}
+
+@Article{doe-jair2023,
+  author =       "Jane Doe",
+  title =        "Quoted Journal Macro",
+  journal =      "jair",
+  year =         "2023"
+}
+
+@Article{roe-jair2023,
+  author =       "John Roe",
+  title =        "Quoted Journal Name",
+  journal =      "Journal of Artificial Intelligence Research",
+  year =         "2023"
+}
+
+@InProceedings{doe-conf2020,
+  author =       "Jane Doe",
+  title =        "Shadowed Crossref Fields",
+  booktitle =    "Proceedings of the Conference 2020",
+  year =         "2020",
+  crossref =     "conf2020"
+}
+
+@InProceedings{roe-conf2020,
+  author =       "John Roe",
+  title =        "Missing Crossref",
+  booktitle =    "Proceedings of the Conference 2020",
+  year =         "2020"
+}
+
+@Article{moe-jair2024,
+  author =       "Max Moe",
+  title =        "Duplicate",
+  journal =      jair,
+  year =         "2024"
+}
+
+@Article{moe-jair2024a,
+  author =       "Max Moe",
+  title =        "Duplicate",
+  journal =      jair,
+  year =         "2024"
+}
+
+%%%%% Proceedings (must come after the entries that crossref them).
+
+@Proceedings{conf2020,
+  title =        "Proceedings of the Conference 2020",
+  booktitle =    "Proceedings of the Conference 2020",
+  year =         "2020"
+}
+
+@Proceedings{conf2021,
+  title =        "Proceedings of the Conference 2021",
+  booktitle =    "Proceedings of the Conference (2021)",
+  year =         "2022"
+}
