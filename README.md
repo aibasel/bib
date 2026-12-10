@@ -19,10 +19,10 @@ Write corporate authors in braces (e.g., `{Kimi Team}`) and wrap an accented
 letter at the start of a name in braces (e.g., `{\'A}lvaro`, not `\'{A}lvaro`),
 since BibTeX otherwise misparses the name.
 
-Use the `@String` macros from `abbrv.bib` for journals, series, institutions
-and schools (e.g., `journal = jair`). When a name appears in more than one
-entry, add a macro for it to `abbrv.bib` (long form) and `abbrv-short.bib`
-(short form).
+Use the `@String` macros from `abbrv.bib` for journals, series, publishers,
+institutions and schools (e.g., `journal = jair` or `publisher = springer`).
+When a name appears in more than one entry, add a macro for it to `abbrv.bib`
+(long form) and `abbrv-short.bib` (short form).
 
 | Entry | Example key |
 | --- | --- |

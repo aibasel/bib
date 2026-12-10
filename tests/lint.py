@@ -42,7 +42,7 @@ MONONYMS = {"Anbulagan", "Lindawati", "Mausam"}
 LEGACY_CORR_KEYS = {"suda-corr2013", "xu-et-al-corr2011"}
 
 # Fields whose values should use @String macros if they occur repeatedly.
-MACRO_FIELDS = ["journal", "series", "institution", "school"]
+MACRO_FIELDS = ["journal", "series", "publisher", "institution", "school"]
 QUOTED_MACRO_FIELD = re.compile(
     r'^\s*(' + "|".join(MACRO_FIELDS) + r')\s*=\s*"((?:[^"{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)"',
     re.M | re.I)
@@ -207,7 +207,7 @@ def check_arxiv(entry, print_error):
 
 
 def normalize_name(value):
-    """Normalize a journal, series or institution name for comparisons."""
+    """Normalize a name in one of the MACRO_FIELDS for comparisons."""
     value = value.replace("\\&", "&").replace("{", "").replace("}", "")
     return re.sub(r"^the ", "", " ".join(value.split()).lower())
 

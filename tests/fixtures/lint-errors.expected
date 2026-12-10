@@ -35,6 +35,7 @@
 [roe-conf2020] use crossref for existing proceedings: conf2020
 [moe-jair2024a] duplicate entry: moe-jair2024
 [doe-jair2024] use journal = jair instead of quoted name: The Journal of {Artificial} Intelligence Research
+[doe-2024] use publisher = pub instead of quoted name: Publisher
 [doe-2024] use series = lncs instead of quoted name: LNCS
 [roe-jot2020] journal used in 2 entries, add a macro for it to abbrv.bib and abbrv-short.bib: Journal of Testing
 [roe-jot2021] journal used in 2 entries, add a macro for it to abbrv.bib and abbrv-short.bib: Journal of Testing
