@@ -7,6 +7,7 @@
 % and review the diff.
 
 @String{jair = "Journal of Artificial Intelligence Research"}
+@String{lncs = "Lecture Notes in Computer Science"}
 
 %%%%% Entries without errors (guard against false positives).
 
@@ -45,6 +46,20 @@
   title =        "Valid Crossref",
   crossref =     "conf2020",
   pages =        "1--10"
+}
+
+@TechReport{moe-tr2020,
+  author =       "Max Moe",
+  title =        "Institution with Umlaut",
+  institution =  "Universit{\"a}t Ulm",
+  year =         "2020"
+}
+
+@TechReport{moe-tr2021,
+  author =       "Max Moe",
+  title =        "Other Institution with Umlaut",
+  institution =  "Universit{\"a}t Bonn",
+  year =         "2021"
 }
 
 %%%%% Entries with errors.
@@ -219,6 +234,35 @@
   title =        "Duplicate",
   journal =      jair,
   year =         "2024"
+}
+
+@Article{doe-jair2024,
+  author =       "Jane Doe",
+  title =        "Quoted Journal Name with Article",
+  journal =      "The Journal of {Artificial} Intelligence Research",
+  year =         "2024"
+}
+
+@Book{doe-2024,
+  author =       "Jane Doe",
+  title =        "Quoted Series Macro",
+  publisher =    "Publisher",
+  series =       "LNCS",
+  year =         "2024"
+}
+
+@Article{roe-jot2020,
+  author =       "John Roe",
+  title =        "Repeated Journal Name",
+  journal =      "Journal of Testing",
+  year =         "2020"
+}
+
+@Article{roe-jot2021,
+  author =       "John Roe",
+  title =        "Repeated Journal Name Again",
+  journal =      "Journal of Testing",
+  year =         "2021"
 }
 
 %%%%% Proceedings (must come after the entries that crossref them).

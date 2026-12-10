@@ -41,6 +41,12 @@ MONONYMS = {"Anbulagan", "Lindawati", "Mausam"}
 # reasons. Do not add new entries here.
 LEGACY_CORR_KEYS = {"suda-corr2013", "xu-et-al-corr2011"}
 
+# Fields whose values should use @String macros if they occur repeatedly.
+MACRO_FIELDS = ["journal", "series", "institution", "school"]
+QUOTED_MACRO_FIELD = re.compile(
+    r'^\s*(' + "|".join(MACRO_FIELDS) + r')\s*=\s*"((?:[^"{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)"',
+    re.M | re.I)
+
 ARXIV_HOWPUBLISHED = re.compile(
     r"arXiv:(?:\d{4}\.\d{4,5}|[a-z-]+(?:\.[A-Z]{2})?/\d{7}) \[[a-z-]+(?:\.[A-Za-z-]+)?\]")
 
@@ -200,15 +206,28 @@ def check_arxiv(entry, print_error):
                 print_error("use arxiv in bibkey of arXiv preprint", entry[field])
 
 
-def check_journal(raw_entry, macros, print_error):
-    """Journals that have a macro must use it, so that the short form is used where appropriate."""
-    match = re.search(r'^\s*journal\s*=\s*"([^"]*)"', raw_entry, re.M)
-    if not match:
-        return
-    journal = " ".join(match.group(1).replace("{", "").replace("}", "").split()).lower()
-    for macro, expansion in macros.items():
-        if journal in (macro.lower(), " ".join(expansion.replace("{", "").replace("}", "").split()).lower()):
-            print_error(f"use journal = {macro} instead of quoted journal name", match.group(1))
+def normalize_name(value):
+    """Normalize a journal, series or institution name for comparisons."""
+    value = value.replace("\\&", "&").replace("{", "").replace("}", "")
+    return re.sub(r"^the ", "", " ".join(value.split()).lower())
+
+
+def quoted_macro_fields(raw_entry):
+    """Yield (field, value) for all quoted values of fields that should use macros."""
+    for match in QUOTED_MACRO_FIELD.finditer(raw_entry):
+        yield match.group(1).lower(), match.group(2)
+
+
+def check_macro_fields(raw_entry, macro_names, quoted_counts, print_error):
+    """Names that have a macro must use it, so that the short form is used where
+    appropriate. Names that appear in several entries need a macro."""
+    for field, value in quoted_macro_fields(raw_entry):
+        name = normalize_name(value)
+        if name in macro_names:
+            print_error(f"use {field} = {macro_names[name]} instead of quoted name", value)
+        elif quoted_counts[name] >= 2:
+            print_error(f"{field} used in {quoted_counts[name]} entries, add a macro for it to "
+                        "abbrv.bib and abbrv-short.bib", value)
 
 
 def check_crossref_usage(entry, proceedings, print_error):
@@ -262,6 +281,13 @@ def main():
         if entry.typ != "proceedings" and "title" in entry:
             titles[normalize_title(entry["title"])].append(entry)
 
+    macro_names = {}
+    for macro, expansion in macros.items():
+        macro_names[normalize_name(macro)] = macro
+        macro_names[normalize_name(expansion)] = macro
+    quoted_counts = collections.Counter(
+        normalize_name(value) for raw_entry in raw_entries.values() for _, value in quoted_macro_fields(raw_entry))
+
     num_errors = 0
     for entry in db.values():
 
@@ -280,7 +306,7 @@ def main():
         if entry.key not in proceedings:
             check_bibkey_venue(entry, print_error)
         check_arxiv(entry, print_error)
-        check_journal(raw_entry, macros, print_error)
+        check_macro_fields(raw_entry, macro_names, quoted_counts, print_error)
         check_crossref_usage(unresolved[entry.key], proceedings, print_error)
 
         # Duplicates: entries with the same title, year and venue, and arXiv

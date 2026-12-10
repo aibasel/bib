@@ -28,12 +28,16 @@
 [doe-arxiv2021] use howpublished = "arXiv:<id> [<primary category>]" without version suffix: arXiv:2101.00001v2 [cs.AI]
 [doe-misc2021] use arxiv in bibkey of arXiv preprint: arXiv:2101.00002 [cs.AI]
 [roe-arxiv2022] remove arXiv entry, the archival version exists: roe-jair2022
-[doe-jair2023] use journal = jair instead of quoted journal name: jair
-[roe-jair2023] use journal = jair instead of quoted journal name: Journal of Artificial Intelligence Research
+[doe-jair2023] use journal = jair instead of quoted name: jair
+[roe-jair2023] use journal = jair instead of quoted name: Journal of Artificial Intelligence Research
 [doe-conf2020] remove booktitle field, which the crossref provides: Proceedings of the Conference 2020
 [doe-conf2020] remove year field, which the crossref provides: 2020
 [roe-conf2020] use crossref for existing proceedings: conf2020
 [moe-jair2024a] duplicate entry: moe-jair2024
+[doe-jair2024] use journal = jair instead of quoted name: The Journal of {Artificial} Intelligence Research
+[doe-2024] use series = lncs instead of quoted name: LNCS
+[roe-jot2020] journal used in 2 entries, add a macro for it to abbrv.bib and abbrv-short.bib: Journal of Testing
+[roe-jot2021] journal used in 2 entries, add a macro for it to abbrv.bib and abbrv-short.bib: Journal of Testing
 [conf2021] title and booktitle of proceedings differ: Proceedings of the Conference (2021)
 [conf2021] year 2021 in title does not match year field: 2022
 [conf2021] year 2021 in booktitle does not match year field: 2022
