@@ -53,6 +53,7 @@ RENAMES = {
     "xie-et-al-aaai2014a": "xie-et-al-aaai2014",
     "martin-geffner-aij1977": "martelli-aij1977",
     # 71a2bd3 Replace arXiv entries by their archival versions.
+    "drexler-et-al-arxiv2026": "drexler-et-al-aamas2027",
     "feldman-domshlak-corr2012": "feldman-domshlak-jair2014",
     "green-et-al-arxiv2021": "green-et-al-qic2021",
     "huang-et-al-arxiv2022": "huang-et-al-icml2022",
@@ -71,6 +72,8 @@ RENAMES = {
     "silver-et-al-corr2017": "silver-et-al-science2018",
     "speck-et-al-arxiv2020": "speck-et-al-icaps2021",
     "valmeekam-et-al-arxiv2023": "valmeekam-et-al-neurips2023",
+    # Distinguish the two AAAI 2027 papers.
+    "drexler-et-al-aaai2027": "drexler-et-al-aaai2027a",
     # 489598c Add and use proceedings ... ipcl2011.
     "fawcett-et-al-ipc2011b": "fawcett-et-al-ipcl2011",
     "gerevini-et-al-ipc2011": "gerevini-et-al-ipcl2011",
