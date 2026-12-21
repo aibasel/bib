@@ -1,6 +1,6 @@
 # Installing dependencies
 
-The Python scripts (`sort.py`, `fix.py`, `lint.py`) declare their
+The Python scripts (`sort.py`, `fix.py`, `lint.py`, `compare.py`) declare their
 dependencies inline ([PEP 723](https://peps.python.org/pep-0723/)) and
 run themselves with [uv](https://docs.astral.sh/uv/). Install uv once:
 
@@ -20,3 +20,10 @@ LaTeX installation (`pdflatex` and `bibtex`).
 Each script can also be run on its own, e.g.:
 
     ./lint.py ../abbrv.bib ../literatur.bib ../crossref.bib
+    ./compare.py ../crossref.bib ../crossref-short.bib
+
+`fixtures/lint-errors.bib` contains entries that `lint.py` must flag (and a few
+that it must accept). When you add a check to `lint.py`, add a matching entry
+there and regenerate the expected output with
+
+    ./lint.py fixtures/lint-errors.bib > fixtures/lint-errors.expected
